@@ -51,8 +51,13 @@ pub fn inspect_bytes(head: &[u8], tail: &[u8], file_size: u64) -> VdiskInfo {
         return VdiskInfo { format: "qcow2", file_size, fixed: Some(false),
             detail: "qcow2 (not supported as a Ventoy Linux vDisk)".into() };
     }
+    let has_part_table = head.len() >= 512 && head[510] == 0x55 && head[511] == 0xAA;
     VdiskInfo { format: "raw", file_size, fixed: Some(true),
-        detail: "no VHD/VDI/VHDX/qcow2 header; treated as raw disk image".into() }
+        detail: if has_part_table {
+            "raw disk image with MBR/GPT protective signature".into()
+        } else {
+            "no VHD/VDI/VHDX/qcow2 header AND no partition-table signature: probably not a bootable vDisk".into()
+        } }
 }
 
 pub fn inspect_file(path: &str) -> Result<VdiskInfo, String> {
