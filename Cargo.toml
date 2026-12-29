@@ -1,0 +1,9 @@
+[package]
+name = "vdiskchain-rust"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "Inspect Linux vDisk files and generate vdiskchain chainload configs for GRUB2/grub4dos/rEFInd/systemd-boot. Not a bootloader."
+
+[profile.release]
+opt-level = 3
